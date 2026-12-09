@@ -1,0 +1,49 @@
+services:
+  r1:
+    build: .
+    container_name: r1
+    hostname: R1
+    privileged: true
+    networks:
+      mgmt_net:
+        ipv4_address: 172.20.0.11
+      link_r1_r2:
+        ipv4_address: 10.12.0.11
+
+  r2:
+    build: .
+    container_name: r2
+    hostname: R2
+    privileged: true
+    networks:
+      mgmt_net:
+        ipv4_address: 172.20.0.12
+      link_r1_r2:
+        ipv4_address: 10.12.0.12
+      link_r2_r3:
+        ipv4_address: 10.23.0.12
+
+  r3:
+    build: .
+    container_name: r3
+    hostname: R3
+    privileged: true
+    networks:
+      mgmt_net:
+        ipv4_address: 172.20.0.13
+      link_r2_r3:
+        ipv4_address: 10.23.0.13
+
+networks:
+  mgmt_net:
+    ipam:
+      config:
+        - subnet: 172.20.0.0/24
+  link_r1_r2:
+    ipam:
+      config:
+        - subnet: 10.12.0.0/24
+  link_r2_r3:
+    ipam:
+      config:
+        - subnet: 10.23.0.0/24
