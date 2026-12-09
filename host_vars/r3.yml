@@ -1,0 +1,6 @@
+hostname: R3
+router_id: 3.3.3.3
+loopback_ip: 3.3.3.3/32
+ospf_networks:
+  - 3.3.3.3/32
+  - 10.23.0.0/24

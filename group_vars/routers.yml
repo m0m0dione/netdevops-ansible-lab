@@ -1,0 +1,4 @@
+ansible_user: root
+ospf_area: 0.0.0.0
+syslog_level: informational
+banner_motd: "ACCES RESTREINT - Equipement gere par Ansible (NetDevOps Lab)"

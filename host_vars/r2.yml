@@ -1,0 +1,7 @@
+hostname: R2
+router_id: 2.2.2.2
+loopback_ip: 2.2.2.2/32
+ospf_networks:
+  - 2.2.2.2/32
+  - 10.12.0.0/24
+  - 10.23.0.0/24

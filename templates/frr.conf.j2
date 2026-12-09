@@ -1,0 +1,20 @@
+frr defaults traditional
+hostname {{ hostname }}
+log syslog {{ syslog_level }}
+service integrated-vtysh-config
+!
+banner motd ^
+{{ banner_motd }}
+^
+!
+interface lo
+ ip address {{ loopback_ip }}
+!
+router ospf
+ ospf router-id {{ router_id }}
+{% for net in ospf_networks %}
+ network {{ net }} area {{ ospf_area }}
+{% endfor %}
+!
+line vty
+!

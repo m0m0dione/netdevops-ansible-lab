@@ -1,0 +1,6 @@
+hostname: R1
+router_id: 1.1.1.1
+loopback_ip: 1.1.1.1/32
+ospf_networks:
+  - 1.1.1.1/32
+  - 10.12.0.0/24
