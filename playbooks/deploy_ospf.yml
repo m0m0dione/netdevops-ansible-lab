@@ -1,0 +1,38 @@
+---
+- name: Deploiement OSPF et sauvegarde des configurations FRRouting
+  hosts: routers
+  become: false
+
+  tasks:
+    - name: Activer le routage IPv4 dans le noyau Linux du conteneur
+      ansible.builtin.command: sysctl -w net.ipv4.ip_forward=1
+      changed_when: false
+
+    - name: Deployer la configuration FRRouting depuis le template Jinja2
+      ansible.builtin.template:
+        src: ../templates/frr.conf.j2
+        dest: /etc/frr/frr.conf
+        owner: frr
+        group: frr
+        mode: "0640"
+      notify: Recharger la configuration FRRouting
+
+    - name: Appliquer immediatement les changements avant la sauvegarde
+      ansible.builtin.meta: flush_handlers
+
+    - name: Recuperer la configuration active (running-config) via vtysh
+      ansible.builtin.command: vtysh -c "show running-config"
+      register: running_config
+      changed_when: false
+
+    - name: Sauvegarder la configuration active en local dans backups/
+      ansible.builtin.copy:
+        content: "{{ running_config.stdout }}\n"
+        dest: "../backups/{{ inventory_hostname }}_{{ ansible_date_time.date }}.conf"
+        mode: "0644"
+      delegate_to: localhost
+
+  handlers:
+    - name: Recharger la configuration FRRouting
+      ansible.builtin.command: /usr/lib/frr/frr-reload.py --reload /etc/frr/frr.conf
+      changed_when: true
