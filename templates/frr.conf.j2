@@ -3,9 +3,7 @@ hostname {{ hostname }}
 log syslog {{ syslog_level }}
 service integrated-vtysh-config
 !
-banner motd ^
-{{ banner_motd }}
-^
+banner motd line {{ banner_motd }}
 !
 interface lo
  ip address {{ loopback_ip }}
